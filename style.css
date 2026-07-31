@@ -1,0 +1,180 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: radial-gradient(circle at center, #300010 0%, #150005 100%);
+    font-family: 'Poppins', sans-serif; color: #fff;
+    min-height: 100vh; display: flex; justify-content: center;
+    align-items: center; text-align: center; overflow: hidden; position: relative;
+}
+
+.bg-glow {
+    position: absolute; width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(255, 0, 85, 0.15) 0%, transparent 70%);
+    animation: pulseGlow 3s infinite alternate; z-index: 1;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+.screen {
+    position: relative; z-index: 2; width: 100%; height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    flex-direction: column; cursor: pointer;
+}
+
+/* Animation Overlay */
+#animationOverlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+    background: rgba(21, 0, 5, 0.95); z-index: 100; display: none;
+    justify-content: center; align-items: center;
+}
+
+#animIcon { font-size: 5rem; opacity: 0; }
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.5); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Kiss Animation Fix */
+@keyframes kissPop {
+    0% { transform: scale(0); opacity: 1; }
+    40% { transform: scale(2.5); opacity: 1; }
+    80% { transform: scale(2.5); opacity: 1; }
+    100% { transform: scale(4); opacity: 0; }
+}
+
+/* Book Styling */
+.book-container {
+    display: flex; flex-direction: column; align-items: center;
+    animation: floatBook 3s ease-in-out infinite;
+}
+@keyframes floatBook {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.top-text {
+    font-family: 'Sacramento', cursive; font-size: 2.8rem;
+    color: #ffb3c6; margin-bottom: 15px; text-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+}
+
+.book-cover {
+    width: 260px; height: 360px; background: linear-gradient(135deg, #8b0000, #4a0000);
+    border-radius: 5px 15px 15px 5px; box-shadow: 0 15px 35px rgba(0,0,0,0.7), inset 5px 0 15px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 20px; border: 2px solid #ffd700;
+}
+.cover-photo {
+    width: 150px; height: 180px; object-fit: cover;
+    border-radius: 5px; border: 2px solid rgba(255,255,255,0.3); margin-bottom: 15px;
+}
+.cover-title {
+    font-size: 1.1rem; font-weight: 600; letter-spacing: 2px;
+    color: #ffd700; text-transform: uppercase;
+}
+.tap-hint {
+    margin-top: 25px; font-size: 0.9rem; color: rgba(255,255,255,0.6);
+    animation: fadeInOut 1.5s infinite;
+}
+@keyframes fadeInOut { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* Pages Styling */
+.page-container {
+    display: none; width: 320px; max-width: 90%;
+    background: #fff8f0; color: #333; padding: 30px;
+    border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-align: left; transform: rotate(-1deg);
+}
+.page-photo {
+    width: 100%; height: 180px; object-fit: cover;
+    border-radius: 4px; margin-bottom: 15px;
+}
+.letter-text {
+    font-size: 0.95rem; line-height: 1.6; color: #444;
+    opacity: 0; transform: translateY(10px); transition: all 0.8s ease;
+}
+.letter-text.show { opacity: 1; transform: translateY(0); }
+.double-tap-hint {
+    font-size: 0.75rem; text-align: center; color: #888;
+    margin-top: 15px; font-style: italic;
+}
+
+/* Cake */
+.cake-box { position: relative; text-align: center; cursor: pointer; }
+.flame {
+    font-size: 2.5rem; position: absolute; top: 10px; left: 45%; 
+    animation: flicker 0.15s infinite alternate;
+}
+@keyframes flicker {
+    0% { transform: scale(1) rotate(-2deg); opacity: 1; }
+    50% { transform: scale(1.1) rotate(2deg); opacity: 0.8; }
+    100% { transform: scale(0.9) rotate(-1deg); opacity: 0.9; }
+}
+
+/* Fader */
+#blackFader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: black; z-index: 500; display: none; opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Spotify Page */
+.spotify-page {
+    display: none; flex-direction: column; align-items: center;
+    justify-content: center; width: 100vw; height: 100vh;
+    background: linear-gradient(180deg, #2b2b2b 0%, #121212 100%);
+    position: fixed; top: 0; left: 0; z-index: 200;
+}
+.spotify-header { font-size: 0.9rem; font-weight: 300; color: #b3b3b3; margin-bottom: 30px; letter-spacing: 1px; }
+.spotify-cover { width: 250px; height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); margin-bottom: 30px; }
+.song-info { text-align: center; margin-bottom: 25px; width: 250px; }
+.song-title { font-size: 1.5rem; font-weight: 600; color: #fff; margin-bottom: 5px; }
+.artist-name { font-size: 1rem; color: #b3b3b3; }
+.progress-container { width: 250px; margin-bottom: 25px; }
+.progress-bar { width: 100%; height: 4px; background: #4f4f4f; border-radius: 2px; position: relative; }
+.progress-fill { width: 0%; height: 100%; background: #1db954; border-radius: 2px; }
+.time-controls { display: flex; justify-content: space-between; font-size: 0.75rem; color: #b3b3b3; margin-top: 5px; }
+.spotify-controls { display: flex; align-items: center; justify-content: center; }
+.control-btn {
+    background: #1db954; border: none; border-radius: 50%; width: 60px; height: 60px;
+    font-size: 1.8rem; color: white; cursor: pointer; display: flex;
+    justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* FINAL HEART ZOOM SCREEN */
+#heartEndScreen {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: #000; z-index: 1000; display: none;
+    justify-content: center; align-items: center; overflow: hidden;
+}
+#endHeart {
+    font-size: 3rem; transform: scale(0);
+    transition: transform 2.5s ease-in; /* Yeh dil ko dheere dheere bada karega */
+}/* Final Romantic Text Design */
+#finalRomanticText {
+    position: absolute;
+    z-index: 1001; /* Dil ke upar aane ke liye */
+    opacity: 0; /* Shuru me hide rahega */
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 2s ease-in; /* Dheere dheere fade in hoga */
+}
+
+#finalRomanticText h1 {
+    font-family: 'Sacramento', cursive;
+    font-size: 4.5rem;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); /* Pyaara sa glow */
+    margin-bottom: 15px;
+}
+
+#finalRomanticText p {
+    font-size: 1.3rem;
+    font-weight: 300;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    line-height: 1.6;
+}

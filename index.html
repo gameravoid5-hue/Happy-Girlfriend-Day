@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Girlfriend Day ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Audio Files -->
+    <audio id="voiceAudio" src="aaku_voice.MP3"></audio>
+    <audio id="loveAudio" src="love_audio.MP3"></audio>
+    <audio id="spotifyAudio" src="spotify_audio.MP3"></audio>
+
+    <!-- Background Glow Effect -->
+    <div class="bg-glow"></div>
+
+    <!-- Eye Wink & Kiss Animation Overlay -->
+    <div id="animationOverlay">
+        <div id="animIcon"></div>
+    </div>
+
+    <!-- Black Screen Fader for Transition -->
+    <div id="blackFader"></div>
+
+    <!-- Main Screen Container -->
+    <div class="screen" id="mainScreen">
+        
+        <!-- STEP 1: Book Cover -->
+        <div class="book-container" id="bookCoverView" onclick="playAnimationsAndOpenBook()">
+            <div class="top-text">Happy Girlfriend Day ❤️</div>
+            <div class="book-cover">
+                <img src="your-photo.jpg" alt="Cover Photo" class="cover-photo">
+                <div class="cover-title">For My Love</div>
+            </div>
+            <div class="tap-hint">Tap anywhere to open ✨</div>
+        </div>
+
+        <!-- STEP 2: Letter Page -->
+        <div class="page-container" id="bookPageView" ondblclick="goToCakePage(event)">
+            <img src="letter-photo.jpg" alt="Memory Photo" class="page-photo">
+            <div class="letter-text" id="letterText">
+                Meri Pyari Aaku, <br><br>
+
+Happy Girlfriend Day! I know I might not always have the perfect words, but I wanted to write this just for you. Having you in my life feels like the greatest blessing, like my own little piece of magic.
+
+You are my peace and my greatest joy. Sach kahun toh, jab tum muskurati ho, toh lagta hai duniya ki saari khushiyan mil gayi hain. You truly give the most beautiful Aakriti—the perfect shape and meaning—to my life.
+
+Thank you for handling my moods, for caring about the little things, and for loving me exactly the way you do. I promise to always annoy you, protect you, and love you endlessly.
+
+Tumhara aur sirf tumhara,
+[Your chiku]
+            </div>
+            <div class="double-tap-hint">Double-tap anywhere on this page to continue ➔</div>
+        </div>
+
+        <!-- STEP 3: Cake Page -->
+        <div class="page-container" id="cakePageView">
+            <div class="cake-box" onmousemove="blowCandle()" ontouchmove="blowCandle()" onclick="blowCandle()">
+                <div class="flame" id="candleFlame">🔥</div>
+                <img src="cake.jpg" alt="Cake" class="page-photo">
+            </div>
+            <div class="letter-text show" id="wipeText" style="text-align: center; font-weight: 600;">
+                Wipe screen to blow the candle 🌬️
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 4: Spotify Player Page -->
+    <div class="spotify-page" id="spotifyPageView">
+        <div class="spotify-header">Now Playing from your heart</div>
+        <img src="spotify-photo.jpg" alt="Song Cover" class="spotify-cover">
+        <div class="song-info">
+            <h2 class="song-title">Our Special Song</h2>
+            <p class="artist-name">For Aaku</p>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="time-controls">
+                <span>0:00</span>
+                <span>3:14</span> 
+            </div>
+        </div>
+
+        <div class="spotify-controls">
+            <button class="control-btn" onclick="togglePlay()" id="playBtn">▶️</button>
+        </div>
+    </div>
+
+    <!-- STEP 5: Final Heart Zoom Screen -->
+    <div id="heartEndScreen">
+        <div id="endHeart">❤️</div>
+        <!-- Yeh naya romantic text hai jo baad me aayega -->
+        <div id="finalRomanticText">
+            <h1>Happy Girlfriend Day</h1>
+            <p>You are my today and all of my tomorrows.<br>I love you forever, Aaku. ✨</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
